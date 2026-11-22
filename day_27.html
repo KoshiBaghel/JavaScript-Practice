@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Debouncing and Throttling
+        </title>
+    </head>
+    <body>
+        <input type="text" id="search" placeholder="Search here">
+
+        <script>
+            let search = document.getElementById("search");
+            let timer;
+            search.addEventListener("input", function(){
+                clearTimeout(timer);
+                timer = setTimeout(function(){
+                    console.log("Searching:", search.value);
+                }, 1000);
+            });
+        </script>
+    </body>
+</html>
