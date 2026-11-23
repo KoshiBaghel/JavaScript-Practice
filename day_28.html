@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            SetTimeout and SetInterval function
+        </title>
+    </head>
+    <body>
+        <button id="btn">Click Me!</button>
+        <p id="msg"></p>
+        <p id="count"></p>
+
+        <script>
+            let button = document.getElementById("btn");
+            let paragraph1 = document.getElementById("msg");
+            let paragraph2 = document.getElementById("count");
+
+            button.addEventListener("click", function(){
+                button.disabled = true;
+                paragraph1.textContent = "Loading..."
+
+                setTimeout(function(){
+                   paragraph1.textContent = "Data Loaded Successfully!";
+                   button.disabled = false;
+                },3000);
+
+                // setInterval
+                let count = 10;
+                paragraph2.textContent = count;
+                let timer = setInterval(function(){
+                count--;
+                    if(count > 0){
+                        paragraph2.textContent = count;
+                    }
+                    else{
+                        paragraph2.textContent = "Finished!";
+                        clearInterval(timer);
+                    }
+                }, 1000);
+            });
+        </script>
+    </body>
+</html>
