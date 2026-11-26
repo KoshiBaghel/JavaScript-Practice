@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Session Storage function
+        </title>
+    </head>
+    <body>
+        <input id="name" type="text" placeholder="Enter Your Name">
+        <button id="btn">Save Name</button>
+        <h2 id="msg"></h2>
+
+        <script>
+            let inputName = document.getElementById("name");
+            let button = document.getElementById("btn");
+            let message = document.getElementById("msg");
+
+            button.addEventListener("click", function() {
+                let userName = inputName.value;
+                sessionStorage.setItem("username", userName);
+                let savedName = sessionStorage.getItem("username");
+                if(savedName !== null) {
+                    message.textContent = "Welcome " + savedName;
+                }
+            });
+        </script>
+    </body>
+</html>
