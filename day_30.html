@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Clip Board
+        </title>
+    </head>
+    <body>
+        <h2>Clipboard API</h2>
+        <p id="text">Hello JavaScript!</p>
+        <button id="btn">Copy Text</button>
+    
+    <script>
+        let text = document.getElementById("text");
+        let btn = document.getElementById("btn");
+        btn.addEventListener("click", async function(){
+            await navigator.clipboard.writeText(text.textContent);
+            alert("Text Copied Successfully!");
+        });
+    </script>
+    </body>
+</html>
