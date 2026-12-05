@@ -5,6 +5,7 @@
             Expense Tracker
         </title>
         <link rel="stylesheet" href="style.css">
+        <script src="script.js" defer></script>
     </head>
     <body>
         <div class="container">
@@ -31,24 +32,24 @@
                     <h2>Add New Transaction</h2>
 
                     <label>Transaction Name:</label><br>
-                    <input type="text" placeholder="e.g. Shopping , Salary">
+                    <input type="text" placeholder="e.g. Shopping , Salary" id="name">
                     <br><br>
 
                     <label>Amount:</label><br>
-                    <input type="number" placeholder="Enter Amount">
+                    <input type="number" placeholder="Enter Amount" id="amount">
                     <br><br>
 
                     <label>Transaction Type:</label><br>
-                    <select>
+                    <select id="type">
                         <option>Income</option>
                         <option>Expense</option>
                     </select>                   
                     <br><br>
 
                     <label>Date:</label><br>
-                    <input type="date" placeholder="Select Date">
+                    <input type="date" placeholder="Select Date" id="date">
                     <br><br>
-                    <button type="submit">Add Transaction</button>
+                    <button type="submit" id="addBtn">Add Transaction</button>
                 </form>
             </section>
             <section class="history">
@@ -63,16 +64,16 @@
                             <th>Action</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody id="transactionList">
                         <tr>
-                            <td>03-Dec</td>
+                            <td>2026-12-03</td>
                             <td>Shopping</td>
                             <td>Expense</td>
                             <td>500</td>
                             <td>Delete</td>
                         </tr>
                         <tr>
-                            <td>03-Dec</td>
+                            <td>2026-12-03</td>
                             <td>Salary</td>
                             <td>Income</td>
                             <td>5000</td>
