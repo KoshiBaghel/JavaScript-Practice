@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Report Application</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="weather_container">
+        <h1>Weather Dashboard</h1>
+        <div class="search_box">
+            <input type="text" placeholder="Search for location" id="cityInput">
+            <button id="searchBtn">Search</button>
+        </div>
+        <div class="weather_info">
+            <h2 id="cityName">Chandausi</h2>
+            <h1 id="temperature">16°C</h1>
+            <p id="weatherCondition">Mostly Clear</p>
+        </div>
+        <div class="weather_details">
+            <div class="detail_card">
+                <h3>Humidity</h3>
+                <p id="humidity">65%</p>
+            </div>
+            <div class="detail_card">
+                <h3>Wind Speed</h3>
+                <p id="windSpeed">12 km/h</p>
+            </div>
+            <div class="detail_card">
+                <h3>Feels Like</h3>
+                <p id="feelsLike">27°C</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
