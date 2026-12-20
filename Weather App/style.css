@@ -25,7 +25,7 @@ body{
     text-align: center;
     font-size: 30px;
     margin-bottom: 30px;
-    color: #38bdf8;
+    color: cyan;
 }
 .search_box{
     display: flex;
@@ -60,7 +60,8 @@ body{
     transition: 0.3s;
 }
 .search_box button:hover{
-    background-color: #0284c7;
+    background-color: #037bb8;
+    border: 1px solid #38bdf8;
 }
 .weather_info{
     text-align: center;
