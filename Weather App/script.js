@@ -13,6 +13,16 @@ searchBtn.addEventListener("click", function(){
         alert("Enter Your Location");
     }else{
         cityName.textContent = inputValue;
+        temperature.textContent = "25°C";
+        weatherCondition.textContent = "Sunny";
+        humidity.textContent = "60%";
+        windSpeed.textContent = "12 km/h";
+        feelsLike.textContent = "28°C"
     }
     cityInput.value = "";
+});
+cityInput.addEventListener("keydown", function(event){
+    if(event.key === "Enter"){
+        searchBtn.click();
+    }
 });
