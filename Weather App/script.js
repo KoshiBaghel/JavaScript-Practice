@@ -12,13 +12,26 @@ searchBtn.addEventListener("click", function(){
     if(inputValue === "" || isNaN(inputValue) === false){
         alert("Enter Your Valid Location");
     }else{
+        let cityURL = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(inputValue)}&count=1&language=en&format=json`;
         cityName.textContent = inputValue;
-        fetch("https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.20&current=temperature_2m,relative_humidity_2m,wind_speed_10m,apparent_temperature,weather_code&utm_source=chatgpt.com")
+        fetch(cityURL)
             .then(response => response.json())
             .then(data => {
-                temperature.textContent = data.current.temperature_2m+"°C";
-                weatherCondition.textContent = data.current.weather_code;
-                let weatherCode = data.current.weather_code;
+                if(!data.results){
+                    alert("City Not Found");
+                    return;
+                }
+                let latitude = data.results[0].latitude;
+                let longitude = data.results[0].longitude;
+ 
+                let weatherURL = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,apparent_temperature,weather_code`;
+                fetch(weatherURL)
+                    .then(response => response.json())
+                    .then(weatherData => {
+                        cityName.textContent = data.results[0].name;
+                    temperature.textContent = weatherData.current.temperature_2m +"°C";
+                    weatherCondition.textContent = weatherData.current.weather_code;
+                    let weatherCode = weatherData.current.weather_code;
                     if(weatherCode === 0){
                         weatherCondition.textContent = "Clear Sky";
                     }
@@ -49,10 +62,11 @@ searchBtn.addEventListener("click", function(){
                     else{
                         weatherCondition.textContent = "Unknown Weather";
                     }
-                humidity.textContent = data.current.relative_humidity_2m +" %";    
-                windSpeed.textContent = data.current.wind_speed_10m +" Km/h";
-                feelsLike.textContent = data.current.apparent_temperature +" °C";
+                    humidity.textContent = weatherData.current.relative_humidity_2m +"%";    
+                    windSpeed.textContent = weatherData.current.wind_speed_10m +" Km/h";
+                    feelsLike.textContent = weatherData.current.apparent_temperature +"°C";
                 });
+        });
     }
     cityInput.value = "";
 });
