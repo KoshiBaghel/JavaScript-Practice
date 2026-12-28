@@ -5,47 +5,31 @@ let clearBtn = document.querySelector(".clearBtn");
 let deleteBtn = document.querySelector(".deleteBtn");
 let equalBtn = document.querySelector(".equalBtn");
 
-let firstVar;
-let operator;
+let expression = "";
+
 numberBtn.forEach(function(button){
     button.addEventListener("click", function(){
-        if(resultDisplay.textContent === "0"){
-            resultDisplay.textContent = button.textContent;
-        }else{
-            resultDisplay.textContent += button.textContent;
-        }
+        expression += button.textContent;
+        resultDisplay.textContent = expression;
     });
 });
 operatorBtn.forEach(function(btn){
     btn.addEventListener("click", function(){
-        firstVar = Number(resultDisplay.textContent);
-        operator = btn.textContent;
-        resultDisplay.textContent = "0";
+        expression += " " + btn.textContent + " ";
+        resultDisplay.textContent = expression;
     });
 });
 equalBtn.addEventListener("click", function(){
-    let secondVar = Number(resultDisplay.textContent);
-    if(operator === "+"){
-        resultDisplay.textContent = firstVar + secondVar;
-    }else if(operator === "-"){
-        resultDisplay.textContent = firstVar - secondVar;
-    }else if(operator === "*"){
-        resultDisplay.textContent = firstVar * secondVar;
-    }else if(operator === "÷"){
-        resultDisplay.textContent = firstVar / secondVar;
-    }else if(operator === "%"){
-        resultDisplay.textContent = firstVar % secondVar;
-    }else{
-        resultDisplay.textContent = "Error";
-    }
+    let finalExpression = expression.replaceAll("×", "*").replaceAll("÷", "/");
+    let result = Function('"use strict"; return (' + finalExpression + ')')();
+    resultDisplay.textContent = result;
+    expression = String(result);
 });
 clearBtn.addEventListener("click", function(){
+    expression = "";
     resultDisplay.textContent = "0";
 });
 deleteBtn.addEventListener("click", function(){
-    let currentValue = resultDisplay.textContent.trim();
-    resultDisplay.textContent = currentValue.slice(0, -1);
-    if(resultDisplay.textContent === ""){
-        resultDisplay.textContent = "0";
-    }
+    expression = expression.slice(0, -1);
+    resultDisplay.textContent = expression || "0";
 });
