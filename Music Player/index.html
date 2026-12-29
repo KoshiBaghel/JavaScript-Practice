@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="main_container">
+        <div class="sidebar">
+            <div class="logo">
+                <h2>Music Player</h2>
+            </div>
+            <nav class="navigation">
+                <a href="#">Home</a>
+                <a href="#">Search</a>
+            </nav>
+            <div class="library">
+                <h3>Your Library</h3>
+            </div>
+        </div>
+        <div class="main_content">
+            <header class="top_bar">
+                <h2>Good evening</h2>
+            </header>
+            <section class="recently_played">
+                <h2>Recently Played</h2>
+                    <div class="song_list">
+                        <div class="song_card">
+                            <img src="" alt="Song cover">
+                            <h3>Song Name</h3>
+                            <p>Artist Name</p>
+                        </div>
+                        <div class="song_card">
+                            <img src="" alt="Song cover">
+                            <h3>Song Name</h3>
+                            <p>Artist Name</p>
+                        </div>
+                        <div class="song_card">
+                            <img src="" alt="Song cover">
+                            <h3>Song Name</h3>
+                            <p>Artist Name</p>
+                        </div>
+                    </div>
+            </section>
+            <section class="popular_albums">
+                <h2>Popular Albums</h2>
+            </section>
+        </div>
+        <div class="music_player">
+            <div class="current_song">
+                <h4>Song Name</h4>
+                <p>Artist Name</p>
+            </div>
+            <div class="player_controls">
+                <button>Previous</button>
+                <button class="play_btn">▶</button>
+                <button>Next</button>
+            </div>
+            <div class="volume_control">
+                <input type="range">
+            </div>
+            <audio id="audio_player" src="assets/songs/song1.mp3"></audio>
+        </div>
+    </div>
+</body>
+</html>
