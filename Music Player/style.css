@@ -1,0 +1,88 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: #121212;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+.sidebar{
+    width: 300px;
+    height: 100%;
+    background-color: #000000;
+    padding: 20px;
+    border-radius: 10px;
+}
+.main_container{
+    display: flex;
+    height:  calc(100vh - 120px);
+    gap: 10px;
+    padding: 10px;
+}
+.main_content{
+    flex: 1;
+    background-color: #181818;
+    border-radius: 10px;
+    padding: 20px;
+    overflow-y: auto;
+}
+.song_card{
+    width: 180px;
+    background-color: #242424;
+    padding: 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+.song_card:hover{
+    background-color: #333333;
+    transform: translateY(-5px);
+}
+.song_list{
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.song_card img{
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+.song_card h3{
+    margin-top: 12px;
+    font-size: 16px;
+}
+.song_card p{
+    margin-top: 6px;
+    color: #b3b3b3;
+    font-size: 14px;
+}
+.music_player{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background-color: #181818;
+    border-top: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+.play_btn{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background-color: #1ed760;
+    color: black;
+    font-size: 18px;
+    cursor: pointer;
+}
+.play_btn:hover{
+    transform: scale(1.1);
+}
