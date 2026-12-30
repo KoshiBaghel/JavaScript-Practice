@@ -9,6 +9,12 @@ body{
     font-family: Arial, sans-serif;
     overflow: hidden;
 }
+.main_container{
+    display: flex;
+    height:  calc(100vh - 120px);
+    gap: 10px;
+    padding: 10px;
+}
 .sidebar{
     width: 300px;
     height: 100%;
@@ -16,22 +22,38 @@ body{
     padding: 20px;
     border-radius: 10px;
 }
-.main_container{
-    display: flex;
-    height:  calc(100vh - 120px);
-    gap: 10px;
-    padding: 10px;
-}
 .main_content{
     flex: 1;
-    background-color: #181818;
+    background-color: linear-gradient(135deg, #252525, #181818);;
     border-radius: 10px;
     padding: 20px;
     overflow-y: auto;
 }
+.top_bar h1{
+    font-size: 40px;
+}
+.welcome_section{
+    width: 100vh;
+    background: linear-gradient(135deg, #1db954, #14532d);
+    padding: 30px;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+.welcome_section h3{
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+.welcome_section p{
+    color: #eeeeee;
+    font-size: 15px;
+}
+.recently_played h2{
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
 .song_card{
-    width: 180px;
-    background-color: #242424;
+    width: 250px;
+    background-color: #282828;
     padding: 15px;
     border-radius: 8px;
     transition: 0.3s;
@@ -42,12 +64,12 @@ body{
 }
 .song_list{
     display: flex;
-    gap: 20px;
+    gap: 30px;
     flex-wrap: wrap;
 }
 .song_card img{
     width: 100%;
-    height: 150px;
+    height: 200px;
     object-fit: cover;
     border-radius: 6px;
 }
@@ -59,6 +81,9 @@ body{
     margin-top: 6px;
     color: #b3b3b3;
     font-size: 14px;
+}
+.popular_albums{
+    margin-top: 35px;
 }
 .music_player{
     position: fixed;
